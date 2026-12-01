@@ -1,0 +1,19 @@
+{
+  "info": {
+    "name": "Ticket Triage API",
+    "description": "Pruebas básicas de la API local. Ejecuta primero la petición Crear ticket.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8081"},
+    {"key": "ticketId", "value": "1"}
+  ],
+  "item": [
+    {"name": "Crear ticket", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"titulo\": \"No puedo acceder a mi cuenta\",\n  \"descripcion\": \"La aplicación rechaza mi contraseña aunque la restablecí.\",\n  \"prioridad\": \"ALTA\"\n}", "options": {"raw": {"language": "json"}}}, "url": {"raw": "{{baseUrl}}/api/tickets", "host": ["{{baseUrl}}"], "path": ["api", "tickets"]}}},
+    {"name": "Listar tickets", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/tickets", "host": ["{{baseUrl}}"], "path": ["api", "tickets"]}}},
+    {"name": "Filtrar abiertos de prioridad alta", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/tickets?estado=ABIERTO&prioridad=ALTA", "host": ["{{baseUrl}}"], "path": ["api", "tickets"], "query": [{"key": "estado", "value": "ABIERTO"}, {"key": "prioridad", "value": "ALTA"}]}}},
+    {"name": "Consultar resumen", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/resumen", "host": ["{{baseUrl}}"], "path": ["api", "resumen"]}}},
+    {"name": "Cambiar estado a en progreso", "request": {"method": "PATCH", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"estado\": \"EN_PROGRESO\"\n}", "options": {"raw": {"language": "json"}}}, "url": {"raw": "{{baseUrl}}/api/tickets/{{ticketId}}/estado", "host": ["{{baseUrl}}"], "path": ["api", "tickets", "{{ticketId}}", "estado"]}}},
+    {"name": "Consultar ticket por id", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/tickets/{{ticketId}}", "host": ["{{baseUrl}}"], "path": ["api", "tickets", "{{ticketId}}"]}}}
+  ]
+}
